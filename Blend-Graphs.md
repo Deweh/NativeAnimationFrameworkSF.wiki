@@ -4,6 +4,8 @@ NAF Blend Graphs allow you to dynamically combine together multiple animations a
 
 With that in mind, let's get into the bread and butter of how to make a Blend Graph. First off, you'll need a few animations made and ready, at least 2 to actually see any effect.
 
+# Nodes (v1.2.0)
+
 ## Full Animation
 
 Plays the animation stored in `<File>`. The path starts from the `Starfield/Data/NAF` folder. i.e. for an animation stored at `Starfield/Data/NAF/CustomAnim.glb` you would just put `CustomAnim.glb`
@@ -59,3 +61,13 @@ Transforms the range of `<Value Input>` from `<Old Min>` - `<Old Max>` to `<New 
 ## Actor
 
 This is what you should connect your final result to. The `<Input Pose>` given to this node will be outputted to the actor. Every blend graph must have exactly one Actor node.
+
+# Nodes (In-Development/Unreleased)
+
+The following nodes are not yet in any full release of NAF, but are documented here for future reference.
+
+## IK Two-Bone Adjust
+
+Applies two-bone IK (inverse kinematics) to a chain of three bones. This is intended for adjusting hand/feet placement. `<Start Bone>`, `<Mid Bone>`, and `<End Bone>` are the names of the three bones that should be treated as an IK chain.
+
+`<Mid Axis X>`, `<Mid Axis Y>`, and `<Mid Axis Z>` define the mid bone's bend axis - a positive rotation on this axis should make the limb open. For example, if targeting the arm and rotating the elbow joint in the negative direction on the Z axis makes the arm open, then `<Mid Axis X>` would be 0, `<Mid Axis Y>` would be 0, and `<Mid Axis Z>` would be -1.
