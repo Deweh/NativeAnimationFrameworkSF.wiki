@@ -1,10 +1,35 @@
-## Intro & Terminology
 
-NAF Blend Graphs allow you to dynamically combine together multiple animations at runtime. It can make for much more varied & interesting animations than simple loops. You'll see the word "Pose" used a lot in this article, which might be a bit confusing since we're talking about animations, not static poses. However, under the hood, everything is actually just a pose that's constantly changing, the same way videos are just a collection of still frames that are constantly changing.
+# Getting Started
 
-With that in mind, let's get into the bread and butter of how to make a Blend Graph. First off, you'll need a few animations made and ready, at least 2 to actually see any effect.
+NAF blend graphs allow you to dynamically combine together multiple animations at runtime, as well as utilize advanced features such as inverse kinematics & spring physics. To create & edit blend graphs, you'll first need to get the Blend Graph Editor, which can either be [downloaded from NexusMods under "Optional Files"](https://www.nexusmods.com/starfield/mods/7360?tab=files) or [built from the source available on GitHub](https://github.com/Deweh/BlendSpaceEditor).
 
-# Nodes (v1.2.0)
+When you first open the Blend Graph Editor, you'll find one of the simplest blend graphs already partially set up for you - an animation and an actor. The Actor node is where a blend graph's final output goes to, so to simply play an animation, you can enter the animation's file name in the "File" text box on the Full Animation node, then click and drag its Output Pose to the Actor's Input Pose. You can then select `File -> Save As...` and you'll have a working blend graph that simply plays the corresponding animation.
+![enter image description here](https://i.imgur.com/WzWApHD.png)
+
+Of course, we can play an animation without a blend graph, so next we'll get into what we can put between the animation and the actor.
+
+To create a new node, click and drag the Full Animation's Output Pose and drop it onto an empty space. This will bring up a menu with all possible nodes that can be created. For this example, we'll choose `Pose Modifiers -> Blend Space 1D`.
+![enter image description here](https://i.imgur.com/mf4PF4t.png)
+
+A Blend Space 1D node is one of the primary ways blend graphs can modify animations. As its name implies, it blends between the two inputs it's given and outputs the result. The Value Input determines the ratio of the blend (0.0 being all Pose 1 and 1.0 being all Pose 2).
+
+Now that you know how to connect and create nodes, go ahead and connect the Blend Space 1D's Output Pose to the Actor's Input Pose. Then, we'll create two more nodes connected to the Blend Space 1D. First, create a `Pose Creators -> Base Game Pose` connected to Pose 2, then create a `Value Creators -> Fixed Value` connected to Value Input. Then, on the newly created Fixed Value node, set the Value to 0.5
+![enter image description here](https://i.imgur.com/6MdQkML.png)
+
+This blend graph will now constantly produce a 50/50 mix between the Full Animation and the Base Game's animation state (walking, running, shooting, etc.) This is more than what a standard animation can do, but it's still not very dynamic. Next we'll cover Variables, which will allow your blend graphs to become much more active.
+
+To start, select the Fixed Value node we created earlier and press the `Delete` key on your keyboard to get rid of it. Then, click and drag on the Blend Space 1D's Value Input to create a new `Value Creators -> Variable`. For this example, we'll set the Variable's "Name" to ratio, and set its Default Value to 0.5
+![enter image description here](https://i.imgur.com/jlNngZc.png)
+
+Now this will produce a 50/50 mix, same as before, but the ratio of the mix can be changed at any time via the console or Papyrus (Starfield's scripting language). **Important:** Every Variable node within a single blend graph must have a unique name. If there are Variable nodes with the same name, you will only be able to change the value of one of them.
+
+Now that you have the basics down pat, feel free to explore all of the other node types available within the Blend Graph Editor. There are just a few other important bullet points to know before jumping in:
+
+- While the Blend Graph Editor can edit any blend graph, NAF will only load a blend graph in-game if all nodes are fully connected. This means all node inputs must be connected to something, unless the input is marked as `(Optional)`.
+- All blend graphs must have exactly one Actor node. If there is more than one or less than one, NAF will not load it.
+- Try not to exceed more than 5 Full Animation nodes within a single blend graph. Full Animation nodes are relatively heavy on RAM and CPU usage compared to other nodes. If you want to blend in a non-moving pose, it's highly recommended to use a Static Pose node for that instead.
+
+# All Node Types
 
 ## Full Animation
 
@@ -61,13 +86,3 @@ Transforms the range of `<Value Input>` from `<Old Min>` - `<Old Max>` to `<New 
 ## Actor
 
 This is what you should connect your final result to. The `<Input Pose>` given to this node will be outputted to the actor. Every blend graph must have exactly one Actor node.
-
-# Nodes (In-Development/Unreleased)
-
-The following nodes are not yet in any full release of NAF, but are documented here for future reference.
-
-## IK Two-Bone Adjust
-
-Applies two-bone IK (inverse kinematics) to a chain of three bones. This is intended for adjusting hand/feet placement. `<Start Bone>`, `<Mid Bone>`, and `<End Bone>` are the names of the three bones that should be treated as an IK chain.
-
-`<Mid Axis X>`, `<Mid Axis Y>`, and `<Mid Axis Z>` define the mid bone's bend axis - a positive rotation on this axis should make the limb open. For example, if targeting the arm and rotating the elbow joint in the negative direction on the Z axis makes the arm open, then `<Mid Axis X>` would be 0, `<Mid Axis Y>` would be 0, and `<Mid Axis Z>` would be -1.
