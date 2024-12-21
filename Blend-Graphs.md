@@ -33,7 +33,7 @@ Now that you have the basics down pat, feel free to explore all of the other nod
 
 ## Full Animation
 
-Plays the animation stored in `<File>`. The path starts from the `Starfield/Data/NAF` folder. i.e. for an animation stored at `Starfield/Data/NAF/CustomAnim.glb` you would just put `CustomAnim.glb`
+Plays the animation stored in `<File>`. The path starts from the folder the blend graph is in. i.e. if your blend graph is in `Starfield/Data/NAF/MyUsername/`, and your animation is at `Starfield/Data/NAF/MyUsername/CustomAnim.glb` you would just put `CustomAnim.glb`
 
 The `<Sync ID>` is used when multiple actors are synchronized using NAF's sync command or the `SyncAnimations` function. For example, if a Full Animation in one graph has a `<Sync ID>` of 2, and a Full Animation in another graph has a `<Sync ID>` of 2, those two animations will have their times synchronized when NAF's sync command/`SyncAnimations` function is used.
 
